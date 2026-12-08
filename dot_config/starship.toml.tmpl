@@ -7,9 +7,11 @@ $git_state\
 $git_status\
 $git_metrics\
 $fill\
+{{- if ne .chezmoi.os "darwin" }}
 $bun\
 $conda\
 $python\
+{{- end }}
 $cmd_duration $jobs $time\
 $line_break\
 $character"""

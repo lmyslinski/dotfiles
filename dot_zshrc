@@ -1,0 +1,74 @@
+if [ -n "${ZSH_DEBUGRC+1}" ]; then
+    zmodload zsh/zprof
+fi
+
+alias zshtime='time ZSH_DEBUGRC=1 zsh -i -c exit'
+alias dc='docker compose'
+alias lg='lazygit'
+alias gst='git status'
+alias gaa='git add -A'
+alias gco='git checkout'
+alias gcmsg='git commit -m'
+alias n='nvim'
+
+export HOMEBREW_NO_ENV_HINTS=1
+export TURBO_UI=1
+export XDG_CONFIG_HOME="$HOME/.config"
+
+export PATH="$HOME/.local/bin:$PATH"
+[ -d "$HOME/.opencode/bin" ] && export PATH="$HOME/.opencode/bin:$PATH"
+[ -d "$HOME/.kreuzberg/bin" ] && export PATH="$HOME/.kreuzberg/bin:$PATH"
+
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+### COMPLETION OPTIMIZATION
+autoload -Uz compinit
+compinit -C
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path ~/.zsh/cache
+zstyle ':completion:*' accept-exact '*(N)'
+
+### FNM
+command -v fnm >/dev/null && eval "$(fnm env --use-on-cd)"
+
+### LAZY LOAD ZOXIDE
+if command -v zoxide >/dev/null; then
+  load_zoxide() {
+    unset -f z zi load_zoxide 2>/dev/null || true
+    eval "$(zoxide init zsh)"
+  }
+  z() { load_zoxide; z "$@"; }
+  zi() { load_zoxide; zi "$@"; }
+fi
+
+if [ -n "${ZSH_DEBUGRC+1}" ]; then
+    zprof
+fi
+
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+
+alias claude-text='CLAUDE_CONFIG_DIR=~/.claude-text ~/.local/bin/claude'
+alias claude-mlnative='CLAUDE_CONFIG_DIR=~/.claude-mlnative ~/.local/bin/claude'
+alias claude-sourcemint='CLAUDE_CONFIG_DIR=~/.claude-sourcemint ~/.local/bin/claude'
+alias claude="echo 'Use specific commands: claude-text, claude-mlnative or claude-sourcemint'"
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# Rancher Desktop
+[ -d "$HOME/.rd/bin" ] && export PATH="$HOME/.rd/bin:$PATH"
+
+# flyctl
+if [ -d "$HOME/.fly" ]; then
+  export FLYCTL_INSTALL="$HOME/.fly"
+  export PATH="$FLYCTL_INSTALL/bin:$PATH"
+fi
+
+# Google Cloud SDK
+[ -f "$HOME/Dev/text/google-cloud-sdk/path.zsh.inc" ] && . "$HOME/Dev/text/google-cloud-sdk/path.zsh.inc"
+[ -f "$HOME/Dev/text/google-cloud-sdk/completion.zsh.inc" ] && . "$HOME/Dev/text/google-cloud-sdk/completion.zsh.inc"

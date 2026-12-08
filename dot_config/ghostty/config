@@ -1,0 +1,9 @@
+theme = nord
+macos-titlebar-style = hidden
+
+# Option+Backspace = delete word backward
+keybind = option+backspace=text:\x1b\x7f
+
+# Home/End = move to beginning/end of line
+keybind = home=text:\x1b[H
+keybind = end=text:\x1b[F

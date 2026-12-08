@@ -6,7 +6,13 @@ general.import = [ "~/.config/alacritty/everforest.toml" ]
 normal = { family = "FiraCode Nerd Font Mono", style = "Regular" }
 bold = { family = "FiraCode Nerd Font Mono", style = "Bold" }
 italic = { family = "FiraCode Nerd Font Mono", style = "Italic" }
-size = 11
+size = 14
+
+[keyboard]
+bindings = [
+  { key= "Right", mods = "Alt", chars = "\u001BF"  },
+  { key= "Left", mods = "Alt", chars = "\u001BB"  }
+]
 
 {{ else if eq .chezmoi.os "linux" }}
 
@@ -44,5 +50,9 @@ args = ["new-session", "-A", "-D", "-s", "home"]
 padding.x = 0
 padding.y = 0
 decorations = "None"
+{{ if eq .chezmoi.os "darwin" -}}
+dynamic_padding = false
+{{ else -}}
 opacity = 0.98
+{{ end -}}
 
