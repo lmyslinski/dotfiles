@@ -1,0 +1,13 @@
+brew "chezmoi"
+brew "starship"
+brew "zoxide"
+brew "fzf"
+brew "fnm"
+brew "tmux"
+brew "neovim"
+brew "lazygit"
+brew "pnpm"
+
+cask "ghostty"
+cask "alacritty"
+cask "font-fira-code-nerd-font"

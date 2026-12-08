@@ -1,0 +1,41 @@
+[ -n "${ZSH_DEBUGRC+1}" ] && zmodload zsh/zprof
+
+### ALIASES
+alias zshtime='time ZSH_DEBUGRC=1 zsh -i -c exit'
+alias n='nvim'
+alias lg='lazygit'
+alias dc='docker compose'
+alias gst='git status'
+alias gaa='git add -A'
+alias gco='git checkout'
+alias gcmsg='git commit -m'
+
+### COMPLETION
+autoload -Uz compinit
+compinit -C
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path ~/.zsh/cache
+zstyle ':completion:*' accept-exact '*(N)'
+
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+### TOOLS
+command -v starship >/dev/null && eval "$(starship init zsh)"
+command -v fnm >/dev/null && eval "$(fnm env --use-on-cd)"
+
+if command -v zoxide >/dev/null; then
+  load_zoxide() {
+    unset -f z zi load_zoxide
+    eval "$(zoxide init zsh)"
+  }
+  z() { load_zoxide; z "$@"; }
+  zi() { load_zoxide; zi "$@"; }
+fi
+
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+[ -n "${ZSH_DEBUGRC+1}" ] && zprof
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="{{ .chezmoi.homeDir }}/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)

@@ -1,3 +1,4 @@
+Brewfile
 {{ if eq .chezmoi.os "darwin" }}
 .bashrc
 .config/hypr

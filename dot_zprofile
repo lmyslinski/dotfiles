@@ -1,6 +1,15 @@
 [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# OrbStack: command-line tools and integration
-source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+export XDG_CONFIG_HOME="$HOME/.config"
+export HOMEBREW_NO_ENV_HINTS=1
+export TURBO_UI=1
+export PNPM_HOME="$HOME/Library/pnpm"
 
-export PATH="$HOME/.local/bin:$PATH"
+path=(
+  "$HOME/.local/bin"
+  "$PNPM_HOME"
+  "$HOME/.fly/bin"
+  "$HOME/.kreuzberg/bin"
+  $path
+)
+typeset -U path
