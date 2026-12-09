@@ -1,5 +1,21 @@
 [ -n "${ZSH_DEBUGRC+1}" ] && zmodload zsh/zprof
 
+### HISTORY
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt EXTENDED_HISTORY       # save timestamps
+setopt SHARE_HISTORY          # share history between open shells/panes
+setopt HIST_IGNORE_ALL_DUPS   # drop older duplicates
+setopt HIST_IGNORE_SPACE      # commands starting with a space aren't saved
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY            # show !! expansions before running
+
+### GENERAL
+setopt AUTO_CD                # type a folder name to cd into it
+setopt INTERACTIVE_COMMENTS
+bindkey -e                    # emacs-style line editing (Ctrl-A/E, etc.)
+
 ### ALIASES
 alias zshtime='time ZSH_DEBUGRC=1 zsh -i -c exit'
 alias n='nvim'
@@ -11,8 +27,20 @@ alias gco='git checkout'
 alias gcmsg='git commit -m'
 
 ### COMPLETION
+# Homebrew-installed completions (system zsh doesn't look here by default)
+[ -d /opt/homebrew/share/zsh/site-functions ] && fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 autoload -Uz compinit
-compinit -C
+# Full security check at most once a day, otherwise use the cached dump
+_stale_dump=(~/.zcompdump(N.mh+24))
+if [[ ! -f ~/.zcompdump || -n $_stale_dump ]]; then
+  compinit && touch ~/.zcompdump
+else
+  compinit -C
+fi
+unset _stale_dump
+zstyle ':completion:*' menu select                         # arrow-key menu
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'  # case-insensitive
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.zsh/cache
 zstyle ':completion:*' accept-exact '*(N)'
@@ -20,6 +48,7 @@ zstyle ':completion:*' accept-exact '*(N)'
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 ### TOOLS
+command -v fzf >/dev/null && source <(fzf --zsh)   # Ctrl-R history, Ctrl-T files, Alt-C cd
 command -v starship >/dev/null && eval "$(starship init zsh)"
 command -v fnm >/dev/null && eval "$(fnm env --use-on-cd)"
 
