@@ -50,7 +50,6 @@ zstyle ':completion:*' accept-exact '*(N)'
 ### TOOLS
 command -v fzf >/dev/null && source <(fzf --zsh)   # Ctrl-R history, Ctrl-T files, Alt-C cd
 command -v starship >/dev/null && eval "$(starship init zsh)"
-command -v fnm >/dev/null && eval "$(fnm env --use-on-cd)"
 
 if command -v zoxide >/dev/null; then
   load_zoxide() {

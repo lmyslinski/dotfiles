@@ -8,8 +8,6 @@ export PNPM_HOME="$HOME/Library/pnpm"
 path=(
   "$HOME/.local/bin"
   "$PNPM_HOME"
-  "$HOME/.fly/bin"
-  "$HOME/.kreuzberg/bin"
   $path
 )
 typeset -U path

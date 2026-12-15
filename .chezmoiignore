@@ -1,11 +1,2 @@
 Brewfile
-{{ if eq .chezmoi.os "darwin" }}
-.bashrc
-.config/hypr
-.config/omarchy
-.config/systemd
-{{ else }}
-.zshrc
-.zprofile
-.config/ghostty
-{{ end }}
+README.md

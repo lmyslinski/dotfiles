@@ -7,19 +7,11 @@ $git_state\
 $git_status\
 $git_metrics\
 $fill\
-{{- if ne .chezmoi.os "darwin" }}
-$bun\
-$conda\
-$python\
-{{- end }}
 $cmd_duration $jobs $time\
 $line_break\
 $character"""
 
 add_newline = true
-
-[bun]
-format = "[$symbol($version )]($style)"
 
 [fill]
 symbol = " "
@@ -60,9 +52,6 @@ disabled = false
 [cmd_duration]
 format = "[$duration]($style)"
 style = "yellow"
-
-[conda]
-format = '[$symbol$environment](dimmed green) '
 
 [time]
 disabled = false
