@@ -48,6 +48,7 @@ zstyle ':completion:*' accept-exact '*(N)'
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 ### TOOLS
+export FZF_DEFAULT_OPTS_FILE="${FZF_DEFAULT_OPTS_FILE:-$HOME/.config/fzf/options}"
 command -v fzf >/dev/null && source <(fzf --zsh)   # Ctrl-R history, Ctrl-T files, Alt-C cd
 command -v starship >/dev/null && eval "$(starship init zsh)"
 

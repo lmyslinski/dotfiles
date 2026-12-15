@@ -18,7 +18,7 @@ symbol = " "
 
 [directory]
 style = "fg:green"
-read_only = " "
+read_only = " 󰌾"
 truncation_length = 4
 truncate_to_repo = false
 
@@ -30,7 +30,7 @@ vicmd_symbol = "[❮](green)"
 [git_branch]
 symbol = " "
 format = "[$symbol$branch]($style) "
-style = "bright-black"
+style = "#737aa2"
 
 [jobs]
 symbol = ""
@@ -44,7 +44,7 @@ style = "cyan"
 
 [git_state]
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
-style = "bright-black"
+style = "#737aa2"
 
 [git_metrics]
 disabled = false
