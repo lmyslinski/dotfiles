@@ -1,6 +1,9 @@
 theme = TokyoNight
 macos-titlebar-style = hidden
 
+# Attach only on launch so new tabs and windows still open Zsh.
+initial-command = direct:/opt/homebrew/bin/herdr
+
 # Option+Backspace = delete word backward
 keybind = option+backspace=text:\x1b\x7f
 
