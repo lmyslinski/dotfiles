@@ -1,4 +1,4 @@
-theme = nord
+theme = TokyoNight
 macos-titlebar-style = hidden
 
 # Option+Backspace = delete word backward
