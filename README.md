@@ -31,3 +31,22 @@ Edit files in `~/Dev/priv/dotfiles`. Review `chezmoi diff`, then run
 Removing an entry leaves the installed package in place.
 
 Keep machine-specific shell settings in `~/.zshrc.local`, outside the repository.
+
+## Herdr tab titles
+
+New interactive Zsh panes label unnamed tabs with the directory at the prompt
+and the executable while a command runs. For npm, pnpm, yarn and bun, the
+label includes the script name. Rename a tab manually to keep a fixed label.
+Clear the name to resume automatic updates.
+
+For direct `claude` and `codex` commands, a temporary Python listener mirrors
+Herdr's spinner-free terminal title until the prompt returns. Herdr 0.9.5
+supports `pane.updated` via its socket but rejects it in plugin manifests.
+The listener uses no transcripts or model calls. It needs Python 3 and the
+Zsh hooks use jq.
+
+On a new machine, run `herdr integration install claude` and
+`herdr integration install codex` for agent state reporting. Title mirroring
+works independently. Leave Claude's terminal titles enabled and add
+`terminal_title = ["thread-name"]` under `[tui]` in `~/.codex/config.toml`.
+The title only changes when the agent supplies a new one.

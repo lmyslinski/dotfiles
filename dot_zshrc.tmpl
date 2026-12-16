@@ -63,6 +63,10 @@ fi
 
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 
+if [[ -n $HERDR_PANE_ID && -r ~/.config/herdr/autotitle/hooks.zsh ]]; then
+  source ~/.config/herdr/autotitle/hooks.zsh
+fi
+
 [ -n "${ZSH_DEBUGRC+1}" ] && zprof
 
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
