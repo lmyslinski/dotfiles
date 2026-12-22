@@ -1,0 +1,115 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "ssh_connections": [
+    {
+      "host": "lm-office",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/Users/lmyslinski/Dev/mlnative"
+          ]
+        },
+        {
+          "paths": [
+            "/Users/lmyslinski/Dev/mlnative/remontowa-ai"
+          ]
+        }
+      ],
+      "nickname": "Office"
+    }
+  ],
+  "buffer_font_family": "FiraCode Nerd Font",
+  "terminal": {
+    "font_size": 13.0,
+    "font_family": "FiraCode Nerd Font"
+  },
+  "cli_default_open_behavior": "existing_window",
+  "agent_servers": {
+    "codex-acp": {
+      "default_config_options": {
+        "model": "gpt-5.6-luna",
+        "fast-mode": false,
+        "reasoning_effort": "low"
+      },
+      "type": "registry"
+    }
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left",
+    
+  },
+  "agent": {
+    "terminal_init_command": "",
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "tree_view": true,
+    "dock": "left"
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always"
+          }
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always"
+          }
+        }
+      },
+      "enable_lsp_tasks": true
+    }
+  },
+  "diff_view_style": "unified",
+  "agent_buffer_font_size": 13.0,
+  "vertical_scroll_margin": 12.0,
+  "show_edit_predictions": false,
+  "vim": {
+    "toggle_relative_line_numbers": false
+  },
+  "relative_line_numbers": "enabled",
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
+  "which_key": {
+    "enabled": true
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "base_keymap": "VSCode",
+  "vim_mode": true,
+  "icon_theme": {
+    "mode": "light",
+    "light": "Zed (Default)",
+    "dark": "Catppuccin Latte"
+  },
+  "ui_font_size": 16.0,
+  "buffer_font_size": 13.0,
+  "theme": {
+    "mode": "system",
+    "light": "Tokyo Night Light",
+    "dark": "Tokyo Night",
+  },
+}

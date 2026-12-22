@@ -1,6 +1,6 @@
 # macOS dotfiles
 
-Chezmoi manages Zsh, Starship, Ghostty, Herdr and a minimal LazyVim setup.
+Chezmoi manages Zsh, Starship, Ghostty, Herdr, Zed and a minimal LazyVim setup.
 The Brewfile installs the command-line tools, Ghostty and Fira Code Nerd Font.
 
 ## Set up a fresh Apple silicon Mac
@@ -26,7 +26,7 @@ and tools. Check progress with `:Lazy` and `:Mason`.
 
 ## Maintain the setup
 
-Edit files in `~/Dev/priv/dotfiles`. Review `chezmoi diff`, then run
+Edit files in `$(chezmoi source-path)`. Review `chezmoi diff`, then run
 `chezmoi apply`. Changes to the Brewfile trigger `brew bundle --no-upgrade`.
 Removing an entry leaves the installed package in place.
 
@@ -50,3 +50,31 @@ On a new machine, run `herdr integration install claude` and
 works independently. Leave Claude's terminal titles enabled and add
 `terminal_title = ["thread-name"]` under `[tui]` in `~/.codex/config.toml`.
 The title only changes when the agent supplies a new one.
+
+## Sync Zed between Macs
+
+The repository tracks `~/.config/zed/settings.json`, `keymap.json` and
+`tasks.json`. Backups, credentials and installed extension files are not tracked.
+The settings include the Office SSH connection; it assumes the `lm-office` host
+is configured separately in each Mac's SSH config.
+
+After changing settings in Zed, copy the changes into chezmoi and push them:
+
+```sh
+chezmoi re-add ~/.config/zed/settings.json ~/.config/zed/keymap.json ~/.config/zed/tasks.json
+cd "$(chezmoi source-path)"
+git diff -- dot_config/zed
+git add dot_config/zed
+git commit -m "Update Zed configuration"
+git push
+```
+
+On the other Mac, review local differences before pulling and applying:
+
+```sh
+chezmoi diff
+chezmoi update
+```
+
+Preserve any local edits you want to keep before updating. Sync is manual;
+changes made in Zed are captured by `chezmoi re-add`, not automatically.
