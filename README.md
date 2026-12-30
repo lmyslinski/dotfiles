@@ -37,7 +37,9 @@ Keep machine-specific shell settings in `~/.zshrc.local`, outside the repository
 New interactive Zsh panes label unnamed tabs with the directory at the prompt
 and the executable while a command runs. For npm, pnpm, yarn and bun, the
 label includes the script name. Rename a tab manually to keep a fixed label.
-Clear the name to resume automatic updates.
+Clear the name to resume automatic updates. Herdr displays unnamed tabs
+by their position within a workspace. A numeric name matching that position
+also counts as unnamed. Use a nonnumeric name to pin a tab.
 
 For direct `claude` and `codex` commands, a temporary Python listener mirrors
 Herdr's spinner-free terminal title until the prompt returns. Herdr 0.9.5

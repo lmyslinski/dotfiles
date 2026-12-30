@@ -3,13 +3,19 @@ autoload -Uz add-zsh-hook
 
 _herdr_title_set() {
   emulate -L zsh
-  local tab info label number
+  local tab info label position
   tab=$(herdr pane get "$HERDR_PANE_ID" | jq -er '.result.pane.tab_id') || return 1
-  info=$(herdr tab get "$tab" | jq -er '.result.tab | "\(.number)\t\(.label)"') || return 1
-  number=${info%%$'\t'*}
+  # Default labels follow the visible workspace order, even after tabs close.
+  info=$(herdr tab list | jq -er --arg tab "$tab" '
+    .result.tabs as $tabs
+    | ($tabs[] | select(.tab_id == $tab)) as $current
+    | [$tabs[] | select(.workspace_id == $current.workspace_id) | .tab_id]
+    | index($tab) + 1
+    | "\(.)\t\($current.label)"') || return 1
+  position=${info%%$'\t'*}
   label=${info#*$'\t'}
   # Leave manually named tabs alone. Clearing the name re-enables updates.
-  [[ $label == "$number" || $label == "$_herdr_last_title" ]] || return 1
+  [[ $label == "$position" || $label == "$_herdr_last_title" ]] || return 1
   if [[ $label != "$1" ]]; then
     herdr tab rename "$tab" "$1" >/dev/null || return 1
   fi
